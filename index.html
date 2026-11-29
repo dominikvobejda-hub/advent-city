@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADVENT CITY | Classified</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background:
+    linear-gradient(135deg, #171225, #352044, #171225);
+}
+
+.panel {
+  width: min(100%, 650px);
+  padding: 38px 24px;
+  border: 1px solid #bd5b9c;
+  border-radius: 18px;
+  background: rgba(15, 10, 25, .88);
+  box-shadow: 0 0 35px #d83c9b33;
+}
+
+.label {
+  color: #ffb36b;
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+h1 {
+  margin: 18px 0 4px;
+  font-size: clamp(42px, 10vw, 72px);
+  color: #ff79b9;
+  text-shadow: 0 0 20px #ff399d;
+}
+
+h2 {
+  margin-top: 0;
+  letter-spacing: 3px;
+  font-size: 17px;
+}
+
+.mission {
+  margin: 35px 0 12px;
+  color: #ffb36b;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+#countdown {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.time {
+  min-width: 75px;
+  padding: 12px 8px;
+  border: 1px solid #70436f;
+  border-radius: 10px;
+}
+
+.time strong {
+  display: block;
+  font-size: 32px;
+  color: #fff;
+}
+
+.time span {
+  color: #c9a9d2;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.status {
+  display: inline-block;
+  margin: 20px 0;
+  padding: 9px 16px;
+  border: 1px solid #ffb36b;
+  border-radius: 30px;
+  color: #ffb36b;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.footer {
+  margin-top: 28px;
+  color: #ff79b9;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+<main class="panel">
+  <div class="label">ADVENT CITY OPERATIONS · CLASSIFIED</div>
+
+  <h1>ADVENT CITY</h1>
+  <h2>THE CHRISTMAS UPDATE</h2>
+
+  <div class="mission">MISSION 00 — THE BEGINNING</div>
+
+  <div id="countdown">
+    <div class="time"><strong id="days">--</strong><span>DAYS</span></div>
+    <div class="time"><strong id="hours">--</strong><span>HOURS</span></div>
+    <div class="time"><strong id="minutes">--</strong><span>MINUTES</span></div>
+    <div class="time"><strong id="seconds">--</strong><span>SECONDS</span></div>
+  </div>
+
+  <div class="status" id="status">MISSION STATUS: LOCKED</div>
+
+  <p id="message">THE GAME HAS NOT STARTED YET.</p>
+
+  <div class="footer">— MR. V</div>
+</main>
+
+<script>
+const launchDate = new Date("2026-12-01T09:40:00+01:00");
+
+function updateCountdown() {
+  const remaining = launchDate - new Date();
+
+  if (remaining <= 0) {
+    document.getElementById("countdown").innerHTML =
+      "<h2>THE GAME IS LIVE</h2>";
+    document.getElementById("status").textContent =
+      "MISSION STATUS: ACTIVE";
+    document.getElementById("message").textContent =
+      "YOUR FIRST MISSION AWAITS.";
+    return;
+  }
+
+  const days = Math.floor(remaining / 86400000);
+  const hours = Math.floor(remaining / 3600000) % 24;
+  const minutes = Math.floor(remaining / 60000) % 60;
+  const seconds = Math.floor(remaining / 1000) % 60;
+
+  document.getElementById("days").textContent = days;
+  document.getElementById("hours").textContent =
+    String(hours).padStart(2, "0");
+  document.getElementById("minutes").textContent =
+    String(minutes).padStart(2, "0");
+  document.getElementById("seconds").textContent =
+    String(seconds).padStart(2, "0");
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
