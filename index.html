@@ -95,12 +95,46 @@ h2 {
   letter-spacing: 2px;
 }
 
+.progress-placeholder {
+  margin: 25px 0;
+  padding: 22px;
+  border: 1px dashed #70436f;
+  border-radius: 12px;
+  color: #c9a9d2;
+}
+
+.progress-placeholder .emoji {
+  font-size: 56px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.qr-question {
+  margin-top: 30px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #ffb36b;
+}
+
+.qr-code {
+  margin-top: 15px;
+}
+
+.qr-code img {
+  width: 220px;
+  max-width: 100%;
+  border-radius: 12px;
+  border: 3px solid #bd5b9c;
+  background: white;
+}
 .footer {
   margin-top: 28px;
   color: #ff79b9;
   letter-spacing: 3px;
   font-weight: bold;
 }
+
+
 </style>
 </head>
 
@@ -111,54 +145,29 @@ h2 {
   <h1>ADVENT CITY</h1>
   <h2>THE CHRISTMAS UPDATE</h2>
 
-  <div class="mission">MISSION 00 — THE BEGINNING</div>
+  <div class="mission">MISSION 01: THE FIRST JOB</div>
 
-  <div id="countdown">
-    <div class="time"><strong id="days">--</strong><span>DAYS</span></div>
-    <div class="time"><strong id="hours">--</strong><span>HOURS</span></div>
-    <div class="time"><strong id="minutes">--</strong><span>MINUTES</span></div>
-    <div class="time"><strong id="seconds">--</strong><span>SECONDS</span></div>
+  <div class="progress-placeholder">
+  <span class="emoji">🚧📊🚧</span>
+  <strong>PROGRESS BAR UNDER CONSTRUCTION</strong>
+  <br><br>
+  Progress tracking system is currently being upgraded.
   </div>
 
-  <div class="status" id="status">MISSION STATUS: LOCKED</div>
+  <div class="qr-question">
+    Už jsi odevzdal úkol do MS Teams?
+  </div>
 
-  <p id="message">THE GAME HAS NOT STARTED YET.</p>
+  <div class="qr-code">
+    <img src="qr-code_.png" alt="MS Teams QR Code">
+  </div>
+
+  <div class="status" id="status">MISSION STATUS: IN PROGRESS</div>
+
+  <p id="message">WELCOME TO ADVENT CITY.</p>
 
   <div class="footer">— MR. V</div>
 </main>
 
-<script>
-const launchDate = new Date("2026-12-01T09:40:00+01:00");
-
-function updateCountdown() {
-  const remaining = launchDate - new Date();
-
-  if (remaining <= 0) {
-    document.getElementById("countdown").innerHTML =
-      "<h2>THE GAME IS LIVE</h2>";
-    document.getElementById("status").textContent =
-      "MISSION STATUS: ACTIVE";
-    document.getElementById("message").textContent =
-      "YOUR FIRST MISSION AWAITS.";
-    return;
-  }
-
-  const days = Math.floor(remaining / 86400000);
-  const hours = Math.floor(remaining / 3600000) % 24;
-  const minutes = Math.floor(remaining / 60000) % 60;
-  const seconds = Math.floor(remaining / 1000) % 60;
-
-  document.getElementById("days").textContent = days;
-  document.getElementById("hours").textContent =
-    String(hours).padStart(2, "0");
-  document.getElementById("minutes").textContent =
-    String(minutes).padStart(2, "0");
-  document.getElementById("seconds").textContent =
-    String(seconds).padStart(2, "0");
-}
-
-updateCountdown();
-setInterval(updateCountdown, 1000);
-</script>
 </body>
 </html>
